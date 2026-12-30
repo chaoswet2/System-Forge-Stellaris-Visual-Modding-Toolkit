@@ -1,0 +1,27 @@
+SYSTEM FORGE 0.25.1   /   FIRST PUBLIC PREVIEW
+Unofficial offline mod editor for Stellaris 4.6
+
+1. Extract this archive. Open System_Forge_0.25.1.html in your browser.
+   The editor runs locally. No installation or account is required.
+2. Select Tutorial. Try Build the Amber Lance for a short first project.
+3. Save each definition, then use Save project for an editable JSON backup.
+   Keep the backup somewhere you can find it. Browser storage can be cleared.
+4. Open Validation, review the results and select Export mod ZIP.
+   Follow START_HERE.txt inside the exported ZIP to test your mod in Stellaris.
+
+Coming from 0.25? Open your project JSON and export the mod again to fix
+missing ship component descriptions. Back up any manual changes first.
+
+Optional test
+Open Tests/Forge_Weapons_Test_0.25.1.zip. Follow WEAPON_TEST.txt inside.
+You can also open its extracted Editor JSON in System Forge to explore the
+example. The editor HTML itself does not go in the Stellaris mod folder.
+
+Help improve the preview
+Use BUG_REPORT.md to report issues where you found this release. Include
+the smallest example that shows the problem. No reports are sent automatically.
+Use a separate playset and a new save for testing. Validation cannot guarantee
+that Stellaris will load every combination of scripts, DLC and mods.
+
+Source includes build instructions, tests and GPL-3.0-only licensing information.
+System Forge is an independent community project.

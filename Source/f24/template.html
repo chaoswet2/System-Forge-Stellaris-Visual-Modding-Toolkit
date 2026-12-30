@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Forge 0.25.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e17;color:#e3eaf3;font:14px/1.48 system-ui,sans-serif;--sea:#7de3d5;--line:#253646;--muted:#99afc5}main{max-width:1640px;margin:auto;padding:20px 2.8%}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{padding-bottom:18px;border-bottom:1px solid var(--line)}.eyebrow,label,small{font:600 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.35px;color:#90acc4}.eyebrow{color:var(--sea)}h1{font-size:27px;line-height:1.3;letter-spacing:-.7px;margin:2px 0 0;font-weight:600}h2{font-size:17px;margin:0}section{display:grid;grid-template-columns: minmax(210px,22%) 1fr minmax(280px,27%);gap:16px;margin-top:16px}article,aside{background:#0d1926;border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}aside{align-self:start}label{display:block;margin:12px 0 5px}select,button,input,textarea{color:inherit;background:#152536;font:inherit;border:1px solid #344d63;border-radius:7px;padding:8px 11px;max-width:100%}input,select,textarea{width:100%;min-width:0}input[type=checkbox]{width:auto;accent-color:var(--sea)}button,select{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:enabled:hover{border-color:var(--sea)}button.main{background:var(--sea);color:#082122;font-weight:650}p{color:#afc3d4;font-size:13px;margin:9px 0;overflow-wrap:anywhere}code,pre,textarea{font:12px/1.5 ui-monospace,monospace;color:#9be0d6}pre{max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}textarea{resize:vertical;min-height:84px}.sky{background:radial-gradient(ellipse at 50% 45%,#162639,#070e19 68%);display:flex;flex-direction:column;align-self:start;padding:15px}#chart{width:100%;max-height:59vh;align-self:center;cursor:pointer}#tree button{border:0;background:transparent;display:flex;align-items:center;gap:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;text-align:left;padding:9px;margin:3px 0}#tree button:hover{background:#192d41}#tree button.on{background:#1b3c44;color:#a6f1e8}#tree{margin:12px 0;max-height:49vh;overflow:auto}#tree i{width:10px;height:10px;border-radius:50%;flex:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid label{margin-bottom:0}details{border-top:1px solid var(--line);padding-top:12px;margin:14px 0 2px}summary{cursor:pointer;font-weight:550;color:#d4e5ee}.hint,footer{color:var(--muted);font-size:13px}#status{padding:10px 12px;border-radius:7px;background:#102b32;color:var(--sea);margin-top:14px;overflow-wrap:anywhere}#status.bad{background:#362822;color:#ffca91}.danger{color:#ffb5a4}footer{margin-top:18px}#detail{overflow-wrap:anywhere}#stats{font-size:12px;color:#95b9c9}svg text{pointer-events:none;fill:#dce7f1;font:13px system-ui;paint-order:stroke;stroke:#0b1521;stroke-width:3px}input:focus,textarea:focus{outline:1px solid var(--sea)}@media(max-width:1030px){section{grid-template-columns:225px 1fr}#inspector{grid-column:1/-1}}@media(max-width:690px){section{display:flex;flex-direction:column}aside,article{width:100%}#tree{max-height:225px}main{padding:14px}}
+.tools{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.lib{font:600 12px system-ui;color:#8ce4db;background:#102e36;border-color:#25515b;padding:8px 10px}.demo{margin:10px 0 0;width:100%}.check{display:flex;align-items:center;gap:5px;letter-spacing:0;font:13px system-ui;text-transform:none}.subsection{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}.card{background:#091522;border:1px solid #28465c;padding:10px;border-radius:10px;margin-top:8px}.card button{padding:1px 8px}.card b{overflow-wrap:anywhere;max-width:85%}.src{font-size:12px;color:#99b7c9}.note{font-size:12px;color:#f2ca8b;margin-left:4px}dialog{border:1px solid #3c5669;border-radius:16px;background:#0d1926;color:#e3eaf3;padding:22px;width:min(760px,94vw);max-height:92vh}dialog::backdrop{background:#030912cf;backdrop-filter:blur(3px)}.filters{display:grid;grid-template-columns:1.45fr 1fr;gap:8px}#matches{overflow:auto;max-height:56vh;scrollbar-color:#466178 #0d1926;padding-right:6px;min-height:84px}#pickError{color:#ffb4a1}.result{width:100%;text-align:left;margin-bottom:8px;padding:12px;overflow-wrap:anywhere}.result .row{margin-bottom:5px}.numbers{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;border-top:1px solid #2a4357;margin-top:6px;padding-top:6px;color:#b5c9db;font:12px/1.35 system-ui}.numbers b{font:12px monospace;color:#f2cf99}.card .numbers span{overflow-wrap:anywhere}#deps{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:130px}#detail code{word-break:break-word} html{color-scheme:dark}input[type=number]{margin-top:4px}#detail input{font-size:14px}#matches button:focus-visible{outline:2px solid #7de3d5;outline-offset:-3px}@media(max-width:600px){.filters{grid-template-columns:1fr}#matches{max-height:48vh}dialog{padding:14px}}.caution{color:#f3be81}.caution:empty{display:none}.suns{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 0}.suns button{font-size:12px;padding:8px;flex:auto}.activeSun{color:#8eecda;border-color:#76dfcc;background:#163639}.demo.main{color:#0a2326;background:var(--sea);font-weight:650}#generator{max-width:560px}#generator .check{margin:12px 0}#generator .row{margin-top:12px}#generator input[type=number]{margin:0}#genError{color:#f6af83}#detail .grid label{overflow-wrap:anywhere}#inspector .grid input{margin-top:6px}#inspector .subsection button{font-size:13px}#inspector .subsection{padding-bottom:4px}#detail .subsection button{padding:7px 10px}#tree button{font-size:13px}#stats{font-variant-numeric:tabular-nums}.oreBox,.summaryOres{border:1px solid #2a514f;background:#0b2028;padding:12px;border-radius:10px;margin:12px 0}.oreBox strong,.summaryOres strong{color:#c8f1e7}.oreLine{border-top:1px solid #285052;margin-top:8px;padding-top:8px;display:flex;align-items:start;gap:8px;justify-content:space-between}.oreLine button{padding:1px 7px}.oreLine div{min-width:0}.oreLine p{font-size:12px;margin:3px 0}.oreLine code{overflow-wrap:anywhere;font-size:11px}.oreLine strong{color:#f9d79c;font-size:13px}.oreAmount,.oreFilters{display:grid;grid-template-columns:2fr 1fr 1.2fr auto;gap:9px;align-items:end}.oreFilters{grid-template-columns:1.55fr 1fr 1.5fr;margin:10px 0}#oreMatches{max-height:44vh;overflow:auto;min-height:80px;padding-right:6px}.station,.yield{display:inline-block;font:600 12px system-ui;border-radius:6px;background:#1a3943;color:#b9e8ef;padding:4px 7px}.station.mining{background:#403323;color:#fed697}.station.research{background:#273c5c;color:#b4d7ff}#oreSum{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.yield b{color:#ffdc9d}.summaryOres details{margin-top:8px;padding-top:8px}.summaryOres p{font-size:12px;margin:7px 0 0}.oreJump{display:flex;gap:9px;align-items:center;justify-content:space-between;width:100%;margin-top:6px;text-align:left;font-size:13px;overflow-wrap:anywhere}.oreJump span{color:#ffdc9d;text-align:right}#oreTitle{overflow-wrap:anywhere}#oreMessage{font-weight:600}#oreMatches .result strong{color:#fde0a7}@media(max-width:680px){.oreAmount,.oreFilters{grid-template-columns:1fr 1fr}.oreFilters input{grid-column:1/-1}#oreMatches{max-height:35vh}}.lifePanel{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#0c1b29}.lifePanel.populated{background:#0d252b;border-color:#376660}.lifePanel label:first-child{margin-top:0;color:var(--sea)}.lifePanel p{margin:7px 0 0}.lifePanel .lifeAlert{color:#ffd090}#lifeNotes:empty{display:none}#studio{width:min(850px,96vw);padding:20px 24px 0;scrollbar-color:#325261 #101e2b}
+#studio h2{margin:3px 0 10px}#studio h3{margin:8px 0}
+#studio .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#studio .shelf>section,#studio .choice{padding:14px;background:#0a1420;border:1px solid var(--line);border-radius:11px;margin:9px 0}
+#studio button{font-size:13px}#studio .fact{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:12px;overflow-wrap:anywhere}
+#studio .fact strong{font-size:15px;color:#bceee4}#studio .fact p{margin:5px 0 10px}
+#studioBottom{position:sticky;bottom:0;padding:10px 0 15px;background:#0d1926;border-top:1px solid #2e465c;margin-top:16px}
+#studioNote{color:#ffbd93;font-size:13px;margin:0 0 6px}#studioNote:empty{display:none}
+#studio .lineStat{display:grid;grid-template-columns:minmax(0,1fr) 105px 48px 39px;align-items:center;gap:7px;margin:7px 0}
+#studio .lineStat button{padding:8px}#studio .lineStat span{font-size:12px;color:#91c2c7}
+#studio textarea{font:14px/1.45 system-ui;color:#eef6fa;min-height:74px}
+#studio textarea.code{font:12px/1.4 ui-monospace,monospace;color:#9be0d6}
+#studio input:disabled{opacity:.68}
+#studio .danger{color:#ffaeac}#studio .idline{display:flex;align-items:center;gap:4px}#studio .idline code{color:var(--sea)}
+#studio .sample{padding:14px;border:1px solid #305863;background:#102832;border-radius:10px;margin-top:10px}
+#studio .sample p{margin:6px 0}
+#studio .choice strong{color:var(--sea)}#studio input,#studio select{font-size:14px}
+#studio details{margin-top:9px}#studio .tight{margin:6px 0}
+@media(max-width:620px){#studio .shelf,#studio .grid{grid-template-columns:minmax(0,1fr)}#studio{padding:14px 12px 0}#studio .lineStat{grid-template-columns:minmax(0,1fr) 72px 33px 30px;gap:3px}}
+[hidden]{display:none!important}
+#views{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid #2f4153;margin:10px 0 18px}
+#views button{white-space:nowrap;padding:11px 20px;border-radius:6px 6px 0 0;border:none;border-bottom:3px solid transparent;color:#abbfd4;background:transparent}
+#views button[aria-pressed=true],#views button:hover{background:#102933;border-color:#78e1d5;color:#99f2e7}
+.mapper{display:grid;grid-template-columns:minmax(220px,22%) minmax(0,1fr) minmax(240px,23%);gap:14px}
+.atlasPanel,.shelfBox{background:#0d1926;border:1px solid var(--line);border-radius:13px;padding:17px;min-width:0}
+.atlasPanel h2{overflow-wrap:anywhere;margin-top:8px}.atlasPanel hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+#pendingBox,.exampleBox{border:1px solid #2f5965;background:#0f2730;padding:14px;border-radius:10px;margin:12px 0}
+#atlasStatus{font-size:13px;color:var(--sea)}#mapNote{color:#ffd090;margin:6px 0;min-height:20px}
+#galaxySky{display:block;width:100%;height:clamp(400px,65vh,840px);touch-action:none;cursor:crosshair;margin:10px 0;background:radial-gradient(ellipse at 48% 49%,#12243b,#050a12);border-radius:10px}
+#galaxySky text{font:600 15px system-ui;fill:#fff0ca;stroke:#0a1422;stroke-width:3px;paint-order:stroke}
+#regionList{max-height:290px;overflow:auto}#regionList button{width:100%;padding:7px;display:flex;gap:8px;align-items:center;text-align:left;background:transparent;border:0}#regionList b{margin-left:auto}#regionList i{height:9px;width:9px;border-radius:50%;flex:none}
+.shelfBox h2{margin-bottom:4px}.shelfGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(345px,100%),1fr));gap:14px;margin-top:16px}
+.shelfBox p{max-width:85ch}.shelfBox h3{margin:8px 0;color:#d7e9f4}.shelfBox{overflow-wrap:anywhere}
+#studio .choice input,#studio .choice select{margin-top:4px}#studio .tip,.tip{font-size:13px;color:#9bbbd0;line-height:1.55}
+#studio .shelf>section,#studio section.choice{display:block}#studio .choice .tools{margin:6px 0}
+@media(max-width:1070px){.mapper{grid-template-columns:minmax(205px,29%) minmax(0,1fr)}.mapper>div:last-child{grid-column:1/-1}}
+@media(max-width:710px){.mapper{display:block}.atlasPanel{margin:10px 0}#views button{padding:10px 12px}.globe{padding:9px}}
+#studio .gate{margin:14px 0;padding:14px;background:#0a1c27;border:1px solid #29505a;border-radius:12px}
+#studio .gateRow{margin-top:12px;padding:10px;border:1px solid #31465b;border-radius:8px;background:#101d2d}
+#studio .testRow{display:grid;grid-template-columns:104px minmax(0,1fr) 36px;gap:6px;align-items:center}
+#studio .gateRow p,#studio #gateHint{font-size:13px;margin:6px 0;color:#9ebccc}
+#studio .gateRow button{padding:7px}#studio .gate strong{color:var(--sea)}
+#studio #gatePreview{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:570px){#studio .testRow{grid-template-columns:1fr 38px}#studio .testRow select:first-child{grid-column:1/-1}}
+#projectBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #2c4757;border-radius:12px;background:#0f202c;padding:14px 18px;margin:17px 0 10px}
+#projectBar .tools{margin:0}#projectLabel{display:block;color:#e3f7f6;font-size:20px;line-height:1.55;overflow-wrap:anywhere}
+#projectMeta{text-transform:none;letter-spacing:.3px;display:block;font:13px/1.5 system-ui;color:#adc4d2}
+#projectDialog{width:min(630px,95vw)}#projectDialog h2{margin-top:5px;font-size:21px}
+#projectDialog textarea{min-height:60px;color:inherit;font:inherit}
+#projectDialog p{margin:6px 0 0}
+#projectDialog #projectError{color:#ffbc91;margin-bottom:12px}
+#fileList{background:#07141e;padding:12px;border-radius:7px;line-height:1.8;font:13px/1.8 ui-monospace,monospace;color:#91e4d7;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#emptyDesigns{padding:clamp(20px,4vw,55px);background:radial-gradient(ellipse at 85% 70%,#102839 0,transparent 58%),#0c1824;border:1px solid var(--line);border-radius:14px;margin:15px 0}
+#emptyDesigns h2{font-size:clamp(21px,2.4vw,30px);margin:7px 0;letter-spacing:-.4px}
+#emptyDesigns p{max-width:65ch;color:#adc2d4;font-size:14px}
+#emptyDesigns .tools{gap:10px;margin:20px 0 4px}
+#atlas.noMap .mapper{grid-template-columns:1fr}
+#atlas.noMap .globe,#atlas.noMap #regionControls,#atlas.noMap #placementControls{display:none}
+#atlas.noMap .atlasPanel{padding:30px}
+#atlas.noMap .atlasPanel p{max-width:70ch}
+#atlas.noMap #pendingBox{max-width:680px}
+#startPanel{margin:12px 0 6px;border:1px solid #29505a;padding:10px;border-radius:9px;background:#0d202b}
+#startPanel summary{font-size:13px;color:#b1e8e4;line-height:1.55}
+#startState{display:block;color:#9eb4c9;font-weight:500;overflow-wrap:anywhere}
+#startPanel.enabled{background:#10282f;border-color:#427f7f}
+#startPanel.enabled #startState{color:#ffd69c}
+#startPanel p{margin:7px 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#startPanel select{width:100%;min-width:0;font-size:12px}
+#startPanel .check{letter-spacing:normal;font:500 12px/1.5 system-ui;text-transform:none;align-items:flex-start}
+#exportStarts{width:100%;margin-top:8px}
+#homeHint.bad{color:#ffb4a3}
+#studio .digAwards{background:#0d222b;border:1px solid #264a54;border-radius:9px;padding:12px;margin:14px 0 6px}
+#studio .digAwards small{color:#a2bac7}
+#studio .digAward{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin:6px 0 12px}
+#studio .digAward.quantity{grid-template-columns:minmax(0,1fr) minmax(94px,24%) auto}
+#studio .digAward label{margin:5px 0 0}
+#studio .digAward select,#studio .digAward input{min-width:0;width:100%}
+#studio .digAward button{margin-bottom:1px}
+#studio .digAwards .tools{margin:10px 0 0;gap:6px}
+@media(max-width:540px){#studio .digAward.quantity{grid-template-columns:minmax(0,1fr) auto}#studio .digAward.quantity>div:first-child{grid-column:1/-1}}
+#views{flex-wrap:wrap}#views button{padding:10px 14px}#studio #canvas14 button{font-size:13px}#designPreview{white-space:pre-wrap;overflow-wrap:anywhere}
+#studio:has(.liveWrap){width:min(1120px,97vw)}
+.liveWrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,32%);gap:22px}
+#liveDesign{position:sticky;top:8px;align-self:start;max-height:70vh;overflow:auto;background:linear-gradient(145deg,#10313c,#081520 62%);border:1px solid #326264;border-radius:10px;padding:17px;overflow-wrap:anywhere;box-shadow:0 12px 30px #030c1640;font-size:13px}
+#liveDesign h2{color:#f4dfaa;margin:6px 0;font-size:21px}
+#liveDesign section{padding:9px 0;border-top:1px solid #294451;margin-top:8px}
+#liveDesign small{display:block;color:#9ebaca;line-height:1.55}
+#liveDesign b{color:#95dfcf}
+#liveDesign .flow{display:flex;justify-content:space-between;gap:8px;margin:6px 0}
+#liveDesign .flow strong{color:#9aefcd}
+#liveDesign .flow .minus{color:#ffbb98}
+@media(max-width:820px){.liveWrap{grid-template-columns:minmax(0,1fr)}#liveDesign{grid-row:1;position:static;max-height:none}}
+ 
+.assetLibrary,.artLayout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.assetLibrary article{padding:14px;border:1px solid #284956;border-radius:10px;background:#0a1723;overflow-wrap:anywhere}
+.assetLibrary code,.assetLibrary small{display:block;color:#9dc3cf;margin-top:6px;white-space:normal}
+.tile17{display:grid;place-items:center;min-height:145px;background:repeating-conic-gradient(#102333 0 25%,#192e3d 0 50%) 0/24px 24px;border:1px solid #385465;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.tile17 canvas,.sfthumb{max-width:100%;max-height:200px;object-fit:contain}
+.sfthumb{display:block;margin:8px auto}
+.artLayout input[type=file]{padding:10px;display:block;width:100%;background:#102334;border-radius:6px}
+.artLayout input::file-selector-button{background:#70dacf;color:#081721;padding:8px;border:0;border-radius:5px;margin-right:8px}
+ 
+#emptyArt18{width:100%;height:auto;max-height:250px;object-fit:contain}
+.quick18[hidden],#smallMod18[hidden],.tile17 [hidden]{display:none}
+.quick18{margin:0 0 16px;border:1px solid #264452;background:#0d1b27;border-radius:9px;padding:0 16px}
+.quick18 summary{padding:13px 0;color:#9be7db;cursor:pointer}
+.quick18 ol{margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:q}
+.quick18 li{list-style:none;padding-left:34px;position:relative;font-size:13px;color:#c2d5e0;line-height:1.55;overflow-wrap:anywhere}
+.quick18 li:before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;display:grid;place-items:center;width:24px;height:24px;color:#92e7d9;background:#163b42;border-radius:50%;font-weight:bold}
+.quick18 strong{color:#e6f4fb}
+.quick18 p{border-top:1px solid #25404e;margin:0;padding:11px 0;line-height:1.55}
+@media(max-width:850px){.quick18 ol{grid-template-columns:1fr;gap:12px}}
+.chart20{position:relative;background:radial-gradient(#224053 1px,transparent 1px);background-size:18px 18px;min-width:100%}.node20{position:absolute;width:192px;height:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;background:#102d38}.node20 small{font-size:11px;color:#90babc}#autos20{padding-left:6px;align-self:center}#recoverDialog{width:min(600px,95vw)}#views{row-gap:5px}#views button{padding:9px 11px}progress{accent-color:#7de3ca;width:100%}
+#views{flex-wrap:wrap;gap:3px}#views button{font-size:13px;padding:8px 10px}.split24{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,3fr);gap:14px}.list24{overflow:auto;max-height:62vh}.list24 button{display:block;width:100%;overflow-wrap:anywhere;white-space:normal;text-align:left;margin-bottom:4px}.code24{height:48vh;tab-size:4;font:14px/1.6 monospace;white-space:pre;overflow:auto}.raw24{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}.warn24{color:#ffd489}#forgeShelf .shelfBox{overflow-wrap:anywhere}@media(max-width:780px){.split24{grid-template-columns:1fr}.list24{max-height:180px}#views{flex-wrap:nowrap;overflow-x:auto}#views button{flex-shrink:0}}
+.find24{margin:12px 0 2px;justify-content:flex-start}.find24 input,.find24 select{flex:1;max-width:320px;min-width:120px}.find24 #review24{margin-left:auto}.shelfBox textarea.code24{min-height:320px}.shelfBox pre{white-space:pre-wrap;overflow-wrap:anywhere}#views button[hidden]{display:none}
+.pin25{position:absolute;display:grid;gap:2px}.pin25 button{width:32px;height:28px;padding:0}.pin25 button:first-child{touch-action:none;cursor:grab}.branch25{position:absolute;width:152px;height:52px;overflow:hidden;padding:4px}.branch25[aria-pressed=true]{border-color:#81e7d0;background:#215356}#tour25{border-color:#397e79;margin:12px 0}#tour25 li{padding:4px 0}#tour25 select{max-width:100%}#tour25 progress{height:6px}.step25{color:#8bf1d6;font-weight:bold}.chart20 svg{position:absolute;left:0;top:0}
+</style>
+<main><header><div><div class="eyebrow">Stellaris 4.6 &nbsp; / &nbsp; Mod editor · Public preview 0.25.1</div><h1>System Forge</h1></div>
+<div class="row"><button hidden class="lib" id="studioOpen">Custom content</button><button class="lib" id="editFolder24">Edit existing mod</button><button id="mod">Scan mod folder</button><button id="open">Open project</button><button id="save">Save project</button><button id="export" class="main">Export mod ZIP</button></div></header>
+<input hidden id="folder" type="file" webkitdirectory multiple><input hidden id="load" type="file" accept=".json">
+<div id="projectBar"><div><div class="eyebrow">Current project</div><strong id="projectLabel"></strong><small id="projectMeta"></small></div>
+<div class="tools"><button id="newProject" class="lib">＋ New project</button><button id="settings">Project settings</button><button id="forkProject">Save a copy</button><button id="releaseMod" title="Mod folder and launcher descriptor only">Export share ZIP</button></div></div>
+<dialog id="projectDialog" aria-labelledby="dialogTitle">
+<div class="row"><div><div class="eyebrow">System Forge &nbsp; / &nbsp; Project</div><h2 id="dialogTitle">New project</h2></div><button id="cancelProject">Cancel</button></div>
+<label for="projectTitle">Project and launcher name</label><input id="projectTitle" maxlength="80" placeholder="Niri Chronicles" autocomplete="off">
+<div id="baseChoice"><label for="baseMode">Starting point</label><select id="baseMode"><option value="empty">Blank project · no map or example systems</option><option value="import">My own Paint a Galaxy map</option><option value="bundled">Regional map · 2,500 stars and Sol</option></select><p id="baseHint"></p></div>
+<div class="grid"><div><label for="projectAuthor">Author · optional</label><input id="projectAuthor" maxlength="80" placeholder="Your name or team"></div><div><label for="projectVersion">Mod version</label><input id="projectVersion" maxlength="24" placeholder="1.0.0"></div></div>
+<label for="projectDescription">Description · optional</label><textarea id="projectDescription" maxlength="1200" placeholder="Describe the mod for your players."></textarea>
+<label for="scenarioName">Galaxy name · optional</label><input id="scenarioName" maxlength="90" placeholder="Use the project name">
+<label for="folderID">Mod folder ID</label><div class="row" style="flex-wrap:nowrap"><input id="folderID" maxlength="44" placeholder="niri_chronicles" spellcheck="false"><button id="makeFolder">Auto</button></div>
+<p id="folderHint">This ID determines filenames and generated script IDs. Keep it stable for updates. Use a unique ID for a separate mod.</p>
+<div id="fileList"></div>
+<p id="projectError" role="alert"></p>
+<div class="row"><button id="saveBefore">Save current project</button><button id="commitProject" class="main">Create project</button></div>
+</dialog>
+<div class="tools"><button class="lib" id="learn25">Tutorial</button><button id="undo20" title="Ctrl+Z">↶ Undo</button><button id="redo20" title="Ctrl+Y">↷ Redo</button><button id="recovery20">Recover backup</button><small id="autos20" role="status">Automatic local backups</small></div><div id="status" role="status">Start with a blank project or open a saved Forge JSON. All editing stays in this browser.</div>
+<div class="row find24"><input type="search" id="findEditor24" placeholder="Find an editor…" aria-label="Filter editor tabs"><select id="category24" aria-label="Editor group"><option value="">All editors</option><option value="places">Systems & space</option><option value="story">Story & crises</option><option value="empire">Empires & species</option><option value="economy">Economy & research</option><option value="files">Tools & diagnostics</option></select><button id="review24">Validate</button></div>
+<nav id="views"  aria-label="Editors">
+<button id="tabSystems" aria-pressed="true">Systems</button>
+<button id="tabGalaxy">Galaxy</button>
+<button id="tabEvents">Events</button>
+<button id="tabSites">Archaeology</button>
+<button id="tabAnomalies">Anomalies</button>
+<button id="tabMods">Modifiers</button>
+<button id="tabTraits">Species traits</button><button id="tabCivics">Civics</button><button id="tabOrigins">Origins</button><button id="tabPanels">GUI · Beta</button><button id="tabBuildings">Buildings</button><button id="tabDistricts">Districts</button><button id="tabJobs">Jobs</button><button id="tabTech">Technology</button><button id="tabTrees">Traditions</button><button id="tabGraphics">Graphics</button><button id="tabResources">Resources</button><button id="tabFeatures">Deposits</button><button id="tabPolicies">Policies</button><button id="tabEdicts">Edicts</button><button id="tabDecisions">Decisions</button><button id="tabSpecies">Species</button><button id="tabNames">Namelists</button><button id="tabSituations">Situations</button><button id="tabVisual">Visual links</button><button id="tabValidate">Validation</button><button id="tabRelics">Relics</button><button id="tabProjects">Special projects</button><button id="tabWorlds">Planet classes</button><button id="tabComponents">Ship components</button><button id="tabMegas">Megastructures</button><button id="tabLeaders">Leader traits</button><button id="tabEthics">Ethics</button><button id="tabAuthorities">Authorities</button><button id="tabGovernments">Governments</button><button id="tabArmies">Armies</button><button id="tabPersonalities">AI personalities</button><button id="tabPerks">Ascension perks</button><button id="tabHazards">Galaxy crises</button><button id="tabCrises">Player crises</button><button id="tabFiles24">Mod files</button><button id="tabLinks24">Dependencies</button></nav>
+<section id="tour25" class="shelfBox" hidden></section>
+<!--GUIDES-->
+<details id="smallMod18" style="margin:10px 0 16px"><summary>Project guide · Create and share a small mod</summary>
+<p>Choose New project and start blank. Give the mod its own name. Open Species traits, Civics or Origins. Create a definition, choose an icon and add an effect. Save the definition, then use Save project for an editable JSON backup.</p>
+<p>For a custom origin, choose a homeworld under Systems → Empire starting system. In Events, create an event with “When another story calls this event” and save it. In Origins, select that system and event. Check that the event conditions allow the starting empire. Civics and origins also appear in the Events condition picker.</p>
+<p>Use Export mod ZIP. Extract the mod folder and its matching .mod file side by side into your Stellaris user mod directory. Enable the mod in a playset and create an empire in a new game. Check your effects and the game error log. The GUI tab exports reusable layouts that need manual integration.</p>
+<p>In Graphics, upload an image and choose its use to export a DDS texture and any needed sprite definition. Use Save project to keep your images. To reference external graphics, scan the unpacked mod root, then open Graphics to filter by name, source or path. The GUI editor accepts scanned sprite IDs. Event pictures need an event sprite, while technology icons come from gfx/interface/icons/technologies. Keep source mods enabled. Scan results are stored in the project backup.</p>
+<p>Build a Technology first to use it as a prerequisite or event condition. Under Traditions, write an adoption bonus, five entries and a completion bonus. Select a layout to generate requirements. Tree artwork must be supplied separately.</p>
+<p>Before sharing, review the project backup, author details, file references and dependencies. Export share ZIP includes just the mod folder and launcher descriptor. Keep the full ZIP for yourself. The Editor folder contains your complete working project. Check permission for any third-party content you distribute.</p></details>
+<div id="forgeShelf" hidden></div>
+<div id="atlas" hidden>
+<div class="mapper">
+<div class="atlasPanel">
+<div class="eyebrow">01 &nbsp; / &nbsp; Map</div>
+<h2 id="galaxyName"></h2><p id="galaxyInfo"></p>
+<input hidden id="atlasInput" type="file" multiple accept=".txt,.json">
+<button id="bringMap" class="lib">Import Paint a Galaxy</button>
+<p>Select a project JSON, scenario TXT, or both together. TXT preserves game rules for the mod ZIP. JSON lets you edit the result in Paint a Galaxy. Use Save project to keep region labels and story links.</p>
+<div id="pendingBox" hidden><p id="pendingInfo"></p><button id="acceptMap" class="main">Use this map</button> <button id="dropMap">Cancel</button></div>
+<div class="tools"><button id="exportMap">Save map JSON</button><button id="originalMap">Bundled map</button><button id="detachMap">Detach map</button></div>
+<div id="placementControls"><hr><div class="eyebrow">02 &nbsp; / &nbsp; Placement</div>
+<div id="atlasStartBox" hidden><label for="atlasStart">Player start</label><select id="atlasStart"></select><p id="atlasStartInfo"></p></div><label for="designPick">Active design</label><select id="designPick"></select>
+<p id="designPos"></p><button id="locate">Find design</button>
+<label for="mapTool">Click on the map to</label><select id="mapTool"><option value="place">Place the active design</option><option value="brush">Paint a region</option><option value="pan">Pan and inspect</option></select>
+<p id="toolTip"></p></div>
+</div>
+<div class="atlasPanel globe">
+<div class="row"><strong id="atlasStatus">Select a star</strong><div><button id="zoomOut">−</button> <button id="fitMap">Fit</button> <button id="zoomIn">＋</button></div></div>
+<svg id="galaxySky" aria-label="Galaxy positions and connections" viewBox="0 0 1000 1000"></svg>
+<div class="row"><small>★ Player start &nbsp; · &nbsp; ◆ Designs &nbsp; · &nbsp; Grey reserved &nbsp; · &nbsp; Gold active</small><label class="check"><input type="checkbox" id="showEdges" checked> Hyperlanes</label></div>
+<p id="mapNote" role="status"></p></div>
+<div class="atlasPanel" id="regionControls">
+<div class="eyebrow">03 &nbsp; / &nbsp; Regions</div>
+<label for="paintRegion">Selected region</label><select id="paintRegion"></select>
+<div id="regionCount"></div>
+<label for="regionTitle">Region name</label><input id="regionTitle" maxlength="45" placeholder="Orion Spur">
+<div class="tools"><button id="createRegion" class="lib">＋ Create region</button><button id="renameRegion">Rename selected</button></div>
+<label for="brushSize">Brush radius</label><input id="brushSize" type="range" min="0" max="90" value="28">
+<p id="brushInfo"></p>
+<div class="tools"><button id="selectArea">Paint region</button><button id="undoMap">Undo last stroke</button></div>
+<p>Choose a region and drag across stars. Set the radius to zero to paint a single star. Reserved positions keep their original systems.</p>
+<div id="regionList"></div>
+</div></div></div>
+<div id="systemView">
+<div id="emptyDesigns"><div class="eyebrow">System library</div><h2 id="emptyLabel"></h2><p id="emptyHint"></p><div class="tools"><button id="firstProject" class="main">Create project</button><button id="firstOpen">Open saved project</button><button id="createFirst">＋ New system</button><button id="genFirst">Generate systems</button><button id="galFirst">Galaxy editor</button></div></div>
+<section id="designSection"><aside><div class="row"><h2>Systems</h2><button id="add">＋ New</button></div>
+<label for="pick">Active system</label><select id="pick"></select>
+<details id="startPanel"><summary>Empire starting system <span id="startState">Off</span></summary>
+<label for="homeChoice">Homeworld</label><select id="homeChoice"></select>
+<p id="homeHint"></p>
+<div id="startSettings" hidden><div id="playerStartBox" hidden><label for="playerStart">Player start on this map</label><select id="playerStart"></select><p id="seatHint"></p></div><p id="startDiscoveries" style="color:var(--sea)"></p>
+<label for="homeClass">Homeworld class</label><select id="homeClass"><option value="fixed">Keep designed class</option><option value="ideal">Match empire preference</option></select>
+<label class="check"><input type="checkbox" id="startNeighbors">Respect guaranteed habitable worlds</label>
+<label class="check"><input type="checkbox" id="startResources">Use vanilla starting resources</label>
+<p id="resourceHint"></p>
+</div>
+<button class="lib" id="exportStarts" hidden>Export starts ZIP</button>
+<p>Export mod ZIP includes all designs. The starts ZIP includes selectable systems and project stories without a galaxy. Enable only one version.</p>
+</details>
+<button class="main demo" id="random">Generate random systems</button><button id="skyDemo" class="lib demo">＋ Continental world example</button><div id="tree"></div>
+<div class="row"><button id="planet">＋ Planet</button><button id="moon">＋ Moon</button></div>
+<details id="mapOptions"><summary id="mapLabel">Map position</summary><label for="region">Region</label><select id="region"></select><label for="slot">Available position</label><select id="slot"></select><p id="where"></p><button id="roll">Roll in this region</button>
+<p id="mapNoteStart" hidden>Only the design selected as Player start reserves a spawn point. Export mod ZIP includes the map.</p><p>Use Galaxy to import a map or click a position. Reserved stars stay protected.</p><hr><label class="check"><input type="checkbox" id="primitiveSol"> Pre-FTL Earth in Sol · bundled map</label><p>Applies to the entire map in Export mod ZIP. Uses the existing Sol slot and the vanilla starting age roll. Leave off for standard Sol.</p></details>
+<details><summary>Loaded definitions</summary><p id="libraries"></p><p>Starts with vanilla definitions. To index another mod, choose its unpacked folder or its common folder. Select the mod root for sprites and icon paths too. Keep those mods enabled in Stellaris.</p></details></aside>
+<article class="sky"><div class="row"><strong id="title"></strong><small>Orbital view</small></div>
+<svg id="chart" viewBox="-270 -270 540 540" aria-label="Select an orbit or body"></svg>
+<div class="row"><div id="stats"></div><button id="home">Edit stars</button></div><p class="caution" id="geometry"></p><p>Approximate orbit spacing. A question mark indicates an assigned anomaly. Body sizes and moons are exaggerated for visibility. Select a body to edit it.</p>
+<div class="summaryOres"><div class="row"><strong>System resources</strong><span class="src" id="oreCounts"></span></div><div id="oreSum"></div><details><summary>View deposits by body</summary><div id="oreBodies"></div></details><p>Assigned base yields only. Random deposits, technology, bonuses and events can change actual output.</p></div><details><summary>Selected mod sources</summary><pre id="deps"></pre><p>Shared definitions can have several sources. Enable the actual mods and their dependencies. Custom script is not scanned.</p></details><details><summary>Generated Stellaris script</summary><pre id="preview"></pre><button id="plain">Save initializer TXT</button><p>The mod ZIP includes the matching names in its localisation files.</p></details></article>
+<aside id="inspector"><h2 id="heading">Star</h2><div id="detail"></div>
+<div class="row" style="margin-top:14px"><button id="prev">↑ Inward</button><button id="next">↓ Outward</button><button class="danger" id="remove">Remove</button></div></aside></section>
+<details><summary>Projects, copies and mod exports</summary><p>Choose New project to start from scratch. Use Project settings to rename a mod without losing work. Save a copy gives a second project its own folder and downloads its JSON. Use a unique folder ID for every mod. Changing it changes generated script IDs, so keep it stable for ongoing campaigns. Keep custom script references in sync with exported IDs.</p><p>Use Save project before leaving the editor. Your JSON keeps designs, stories, metadata and map choices. A blank project has no map. Without a galaxy, exported systems are reusable initializers and need a map or another script for placement. Attach a map in Galaxy whenever you are ready. The mod ZIP and story ZIP are alternatives. Enable only one version of a project.</p></details>
+<details><summary>Testing event conditions</summary><p>In Events, choose Use example for the Mishar Empire or create an event. Monthly checks will catch changes later in a campaign. Start checks run only at the beginning. Linked events check their requirements when another story sends them. All means every row must pass. Any means at least one must pass. Empire type and the once-only limit always apply.</p><p>Named empires are player-selected story roles. Enter the role name, then select that role in the campaign’s opening prompt. For AI empires use a country flag, origin, authority or other identifying condition. Earth is matched by its planet_earth flag. Your empire must own it.</p><p>Use Export story ZIP on the Events tab for a local mod without the map, or Export mod ZIP for the entire project. Extract the mod folder and .mod file together. Enable one package at a time. TESTING.txt lists a console check for each event. Use a fresh non-Ironman campaign for testing.</p></details>
+<details><summary>Writing anomalies and modifiers</summary><p>Create a modifier in Modifiers before writing an anomaly that awards it. Save definition adds a reusable entry. Save &amp; assign also places it on the selected body. Editing a shared definition updates every use. Save project downloads all definitions, including unused ones.</p><p>Each response can grant one instant reward to the investigating empire, plus a modifier and a deposit on the surveyed body. A job bonus only matters on a working colony. Keep mining and research station types separate. Check mod and DLC requirements for external IDs. For the Ethanum example, select the moon, load the example, and assign just the anomaly. Keep the existing gas deposit.</p><p>Export mod ZIP includes the map, events, modifiers and localisation. Export story ZIP on the story tabs provides a separate package for another map. The two packages contain the same IDs. Enable only one.</p></details>
+<details><summary>Inhabitants and primitive Earth</summary><p>Choose a habitable planet or moon and set Inhabitants. A pre-FTL civilization owns its world. Pick its age and use a generated species or humans. Pre-sapients have no empire. Choose a family or let Stellaris decide. The game rolls random choices when a new galaxy starts. Reset the selector to remove a population without losing other edits.</p><p>For the existing Earth, open Map position and enable Pre-FTL Earth in Sol. The game chooses between Late Medieval, Machine and Early Space ages. A human population on a custom planet is separate from Sol. Test custom world types and scripted events with your mod list.</p></details>
+<details id="help"><summary>Using scanned content and the regional map</summary>
+<p>For mining, select a star or uninhabitable body and use Add resource. Select an existing deposit to keep its original yields and required station. Add amount uses an exact standard deposit where possible. Otherwise it defines a new deposit in the exported ZIP, including an entry in common/deposits. The ZIP also includes a yield report in Editor. Mod-specific resources still need their source mods, and the technology listed by each mod may be required.</p>
+<p>The first orbital assignment normally replaces randomly generated deposits on that body. To keep them, tick Keep generated deposits after adding your selection. Explicit deposits in the design are retained. The system totals count only named deposits with fixed outputs and custom amounts. Some conditional deposits, such as Arc Furnace rewards, are not included. Orbiting stations on inhabited bodies, multiple station types, and objects affected by events may behave differently in game.</p><p>1. Your ten mod folders are already indexed. Choose a star or a body in the tree. Open a catalog to search by name, ID, source or stat. The IDs come from your common folders. Display names are generated from IDs. Definition conflicts, event prerequisites and DLC ownership are not resolved here.</p><p>For modifiers, press Add on the selected body. Days defaults to −1 for permanent effects. The multiplier defaults to 1. Keep generated deposits blends custom deposits into ordinary generation. Suppress random modifiers sets modifiers = none. Later mod events may still change a planet.</p><p>To scan other mods, choose a folder containing common, or a common folder. Scans include IDs, star combinations and simple fixed orbital yields. Check any extra static modifiers for the correct scope. Some catalog entries are tied to unique systems or require extra scripts. Standalone structures are created without an owner.</p>
+<p>2. Click the star to set its name and unique initializer key. Select a planet to add a moon. A gap is the distance from the previous orbit in game units. Choose the correct scope for scripted effects. For example, an effect requiring arguments needs its actual argument block. A listed ID does not guarantee that it works in a given scope. Do not paste unknown scripts.</p>
+<p>3. Pick a region under Map position. Save project downloads editable JSON, including any locally scanned IDs. Reopen this file to keep working. Use Save project for a portable backup. The Galaxy tab can attach, replace or detach a map. The Pre-FTL Earth switch applies to the bundled map only.</p>
+<p>Extract the mod folder and matching .mod file together. Enable any dependencies used by your designs. Fixed player placement requires Paint a Galaxy.</p>
+<p>Choose shared orbits for a tight group, individual orbits for wide pairs or triples, or a tight pair with a separate third star. Use Orbits on a planet to change its host. Distances are relative gaps for each host. Stellar combinations come from defined star classes, including scanned star configurations. Custom anomalies can unlock sites and events. Generation appends new systems. The seed reproduces the layout given the same settings, catalog and starting project. Only the bundled map includes the 13 original landmarks. Imported initializer scripts stay external. Orbital previews are approximate. Test mod-specific scripts with your load order. Mod assets stay in their source mods. Use the script preview and test in a new campaign.</p></details>
+</div><footer><span>Local editor &nbsp; · &nbsp; 0.25.1 &nbsp; · &nbsp; Single · Binary · Trinary</span><span>Save a project before closing this page.</span></footer>
+<datalist id="stars"></datalist><datalist id="classes"></datalist><datalist id="deposits"></datalist><datalist id="effects"></datalist></main>
+<dialog id="oreDialog"><div class="row"><h2 id="oreTitle">Orbital resources</h2><button id="oreClose">Close</button></div><p>Choose an exact amount or use a preset. Each body should use one station type.</p>
+<div class="oreAmount"><div><label for="oreType">Resource</label><select id="oreType"></select></div><div><label for="oreValue">Amount</label><input id="oreValue" type="number" step="any" min="0.001" max="99999"></div><div><label for="oreStation">Station</label><select id="oreStation"><option value="mining">Mining</option><option value="research">Research</option></select></div><button class="main" id="oreChoose">Add amount</button></div>
+<p id="oreHint"></p><div id="oreMessage" class="caution" role="alert"></div>
+<div class="row subsection"><strong>Existing deposits</strong><span class="src" id="oreCount"></span></div>
+<div class="oreFilters"><input id="oreFind" type="search" placeholder="Search output or ID" aria-label="Find a deposit"><select id="oreKind" aria-label="Station"><option value="all">All stations</option><option value="mining">Mining</option><option value="research">Research</option></select><select id="oreMod" aria-label="Source mod"></select></div>
+<div id="oreMatches"></div></dialog>
+<dialog id="generator"><div class="row"><h2>Generate random systems</h2><button id="genClose">Close</button></div><p>New designs use open map slots. Your current systems stay in place.</p>
+<label for="genLayout">Configuration</label><select id="genLayout"></select>
+<label for="genRegion">Region</label><select id="genRegion"></select>
+<div class="grid"><div><label for="minP">Min planets</label><input id="minP" type="number" min="1" max="12" value="4"></div><div><label for="maxP">Max planets</label><input id="maxP" type="number" min="1" max="12" value="8"></div>
+<div><label for="amount">Systems</label><input id="amount" type="number" min="1" max="50" value="1"></div><div><label for="seed">Seed</label><input id="seed" maxlength="64"></div></div>
+<label for="lifeMode">Inhabitants</label><select id="lifeMode"><option value="none">No assigned inhabitants</option><option value="primitive">Pre-FTL civilization</option><option value="presapient">Pre-sapients</option><option value="either">Randomly choose either</option></select><p>Places one population per generated system if it has an eligible habitable planet. Stellaris rolls the species at game start.</p>
+<label for="oreMode">Orbital deposits</label><select id="oreMode"><option value="off">Leave to normal generation</option><option value="normal" selected>Standard resources</option><option value="rich">Resource rich</option></select>
+<label class="check"><input id="withMoons" type="checkbox" checked> Allow moons</label>
+<label class="check"><input id="withRS" type="checkbox"> Include scanned stellar classes</label>
+<label class="check"><input id="withAnom" type="checkbox" checked> Add a vanilla anomaly where a matching body exists</label>
+<p>Up to 50 systems per batch. Resource rolls use vanilla deposits and avoid assigned anomalies. Special mod resources can be placed manually. All results are editable.</p><div id="genError" role="alert"></div><div class="row"><button id="rerollSeed">New seed</button><button id="doGenerate" class="main">Generate</button></div></dialog>
+<dialog id="picker"><div class="row"><h2 id="listTitle">Catalog</h2><button id="dismiss" aria-label="Close catalog">Close</button></div><p id="scope"></p><div class="filters"><input id="query" type="search" placeholder="Search name, ID, category or stat" aria-label="Search catalog"><select id="source" aria-label="Filter by mod"></select></div><div class="row"><p id="totals"></p><span id="pickError" role="status"></span></div><div id="matches"></div></dialog>
+<dialog id="studio" aria-labelledby="studioTitle">
+<div class="row"><div><small>System Forge &nbsp; / &nbsp; Project</small><h2 id="studioTitle">Custom content</h2></div><button id="studioClose">Close</button></div>
+<div id="studioBody"></div>
+<div id="studioBottom"><p role="status" id="studioNote"></p><div id="studioActions" class="row"></div></div>
+</dialog>
+<dialog id="recoverDialog"><div class="row"><h2>Recent backups</h2><button id="cancelRecover">Close</button></div><p>Up to eight recent snapshots in this browser. Save project for a permanent copy. Save each open editor before switching.</p><div id="recoveryRows"></div></dialog><details class="shelfBox"><summary>Found a bug? · System Forge 0.25.1</summary><p>Share the tab name, steps, expected result and actual result where you downloaded the preview. Include your browser, device and game version. For in-game problems, add the relevant error.log lines and enabled mods.</p><p>Remove private information first. Project JSON can contain imported files. Nothing is sent automatically.</p></details><details class="shelfBox"><summary>System Forge 0.25.1 · GPLv3 · Source and licence</summary><p>Unofficial community editor. GPL-3.0-only applies to the editor code. Keep the corresponding source package with any redistributed build. Game content and imported assets are separate.</p><pre class="raw24">__LICENSE__</pre></details><script>
+/*CODE*/
+</script></html>
